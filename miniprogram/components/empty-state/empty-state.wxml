@@ -1,0 +1,5 @@
+<view class="empty-state">
+  <text class="empty-icon">🎱</text>
+  <text class="empty-msg">{{message || '暂无数据'}}</text>
+  <button wx:if="{{btnText}}" class="empty-btn" bindtap="onAction">{{btnText}}</button>
+</view>

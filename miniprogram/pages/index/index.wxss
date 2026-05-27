@@ -1,0 +1,128 @@
+.page-index {
+  padding-bottom: 30rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.search-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+.icon-search {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 26rpx;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  margin-left: 20rpx;
+  padding: 8rpx 16rpx;
+}
+
+.icon-loc {
+  font-size: 28rpx;
+  margin-right: 4rpx;
+}
+
+.loc-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 32rpx 24rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-icon-create {
+  background: linear-gradient(135deg, #e94560 0%, #ff6b81 100%);
+}
+
+.action-icon-list {
+  background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+}
+
+.action-icon-venue {
+  background: linear-gradient(135deg, #27ae60 0%, #55efc4 100%);
+}
+
+.action-icon-nearby {
+  background: linear-gradient(135deg, #f39c12 0%, #ffeaa7 100%);
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 板块 */
+.section {
+  padding: 0 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* 搭子横向滚动 */
+.players-scroll {
+  display: flex;
+  white-space: nowrap;
+}

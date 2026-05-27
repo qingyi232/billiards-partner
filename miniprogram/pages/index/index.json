@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "台球搭子",
+  "usingComponents": {
+    "appointment-card": "/components/appointment-card/appointment-card",
+    "player-card": "/components/player-card/player-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

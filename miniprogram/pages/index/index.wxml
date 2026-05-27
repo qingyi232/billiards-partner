@@ -1,0 +1,89 @@
+<view class="page-index">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <view class="search-input">
+      <text class="icon-search">🔍</text>
+      <text class="search-placeholder">搜索附近球友、球房</text>
+    </view>
+    <view class="location-info" catchtap="refreshLocation">
+      <text class="icon-loc">📍</text>
+      <text class="loc-text">{{locationText}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goCreateAppointment">
+      <view class="action-icon action-icon-create">🎱</view>
+      <text class="action-text">发起约球</text>
+    </view>
+    <view class="action-item" bindtap="goAppointmentList">
+      <view class="action-icon action-icon-list">📋</view>
+      <text class="action-text">约球大厅</text>
+    </view>
+    <view class="action-item" bindtap="goVenueSearch">
+      <view class="action-icon action-icon-venue">🏠</view>
+      <text class="action-text">找球房</text>
+    </view>
+    <view class="action-item" bindtap="goNearbyPlayers">
+      <view class="action-icon action-icon-nearby">👥</view>
+      <text class="action-text">附近搭子</text>
+    </view>
+  </view>
+
+  <!-- 附近约球 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">附近约球</text>
+      <text class="section-more" bindtap="goAppointmentList">更多 ></text>
+    </view>
+
+    <block wx:if="{{loadingAppointments}}">
+      <view class="loading-wrap">
+        <text>加载中...</text>
+      </view>
+    </block>
+
+    <block wx:elif="{{appointments.length === 0}}">
+      <empty-state message="附近暂无约球" btnText="发起约球" bind:action="goCreateAppointment" />
+    </block>
+
+    <block wx:else>
+      <appointment-card
+        wx:for="{{appointments}}"
+        wx:key="_id"
+        data="{{item}}"
+        bind:tap="goAppointmentDetail"
+      />
+    </block>
+  </view>
+
+  <!-- 附近搭子 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">附近搭子</text>
+      <text class="section-more" bindtap="goNearbyPlayers">更多 ></text>
+    </view>
+
+    <block wx:if="{{loadingPlayers}}">
+      <view class="loading-wrap">
+        <text>加载中...</text>
+      </view>
+    </block>
+
+    <block wx:elif="{{players.length === 0}}">
+      <empty-state message="附近暂无搭子" />
+    </block>
+
+    <block wx:else>
+      <scroll-view class="players-scroll" scroll-x enable-flex>
+        <player-card
+          wx:for="{{players}}"
+          wx:key="_id"
+          data="{{item}}"
+          bind:tap="goPlayerProfile"
+        />
+      </scroll-view>
+    </block>
+  </view>
+</view>
